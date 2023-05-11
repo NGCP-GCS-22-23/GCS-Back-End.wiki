@@ -2,8 +2,8 @@ This is the wiki page for the APIs documentation, specifically for calling GET/P
 
 <h1 align='center'>For Vehicles</h1>
 
-### Vehicle Data: `/api/vehicleData/<vehicle>`
-* `POST` - Send vehicle data to GCS to be updated
+### Vehicle Data: 
+* `POST /api/vehicleData/<vehicle>` - Send vehicle data to GCS to be updated
 * **Examples in Python:**
 
 ```python
