@@ -49,7 +49,7 @@ print(response.status_code)
 ```
 
 ## GeoFence / Keep-in Zones
-* `GET /api/geofence`
+* `GET /api/geofence` - Receive keep-in/keep-out geofence coordinates from GCS 
 ```js
 // SAMPLE RESPONSE BODY (array of geofence objects are sorted chornologically)
 [
@@ -111,7 +111,7 @@ print(response.status_code)
 ```
 
 ## Search Area
-* `GET /api/searchArea`
+* `GET /api/searchArea` - Receive the search area coordinates from GCS
 ```js
 // SAMPLE RESPONSE BODY
 {
