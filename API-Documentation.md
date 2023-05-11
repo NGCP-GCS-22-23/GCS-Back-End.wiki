@@ -1,12 +1,10 @@
-This is the wiki page for the APIs documentation, specifically for calling GET/POST requests using Python.
-
 <h1 align='center'>For Vehicles</h1>
 
 ## Vehicle Data
 * `POST /api/vehicleData/<vehicle>` - Send vehicle data to GCS to be updated
-* **Examples in Python:**
-
 ```python
+## EXAMPLE PYTHON EXAMPLE
+
 # FOR GROUND VEHICLES (i.e., ERU) ********************************************************** #
 eru_data = {
   "lastUpdateTime": "2022-01-01 00:00:00",
@@ -49,6 +47,91 @@ response = requests.post("http://127.0.0.1:5000/api/vehicleData/MAC?db_type=vehi
 # 200 = success; 400 = client error; 500 == API error
 print(response.status_code)
 ```
+
+## GeoFence / Keep-in Zones
+* `GET /api/geofence`
+```js
+// SAMPLE RESPONSE BODY (array of geofence objects are sorted chornologically)
+[
+  {
+    "coordinates": [
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      }
+    ],
+    "isKeepIn": true,
+    "timeCreated": "10:00:00"
+  },
+  {
+    "coordinates": [
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      }
+    ],
+    "isKeepIn": false,
+    "timeCreated": "10:01:43"
+  },
+  {
+    "coordinates": [
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      {
+        "lat": 0.0,
+        "lng": 0.0
+      }
+    ],
+    "isKeepIn": true,
+    "timeCreated": "20:00:00"
+  },
+]
+```
+
+## Search Area
+* `GET /api/searchArea`
+```js
+// SAMPLE RESPONSE BODY
+{
+  "coordinates": [
+    {
+      "lat": 0,
+      "lng": 0
+    },
+    {
+      "lat": 0,
+      "lng": 0
+    },
+    {
+      "lat": 0,
+      "lng": 0
+    }
+  ]
+}
+```
+
 
 
 
