@@ -1,27 +1,61 @@
 This is the wiki page for the APIs documentation, specifically for calling GET/POST requests using Python.
 
-# API Endpoints
+<h1 align='center'>For Vehicles</h1>
 
-### Sending Data: `/send`
-* `POST` Get General Stage:
-```js
-// POST request body format:
-{
-  "id": "GET General Stage"
-}
-// NOTE: The output response JSON will contain info for the current stage
-```
-* `POST` Manual Control Override:
-```js
-// POST request body format:
-{
-  "id": "Manual Control Override",
-  "data": {
-    "vehicle_name": "MAC",
-    "mode": "Automatic"
+### Vehicle Data: `/api/vehicleData/<vehicle>`
+* `POST` - Send vehicle data to GCS to be updated
+* **Examples in Python:**
+
+```python
+# FOR GROUND VEHICLES (i.e., ERU) ********************************************************** #
+eru_data = {
+  "lastUpdateTime": "2022-01-01 00:00:00",
+  "speed": 0.0,
+  "batteryLife": 0.0,
+  "sensorOk": False,
+  "latestCoordinates": {
+    "lat": 0.0,
+    "lng": 0.0
   }
 }
+# Make sure you specify the `db_type` as `vehicles` in your query string
+response = requests.post("http://127.0.0.1:5000/api/vehicleData/ERU?db_type=vehicles", json=eru_data)
+
+# Retrieve the status code of response, mainly to check whether request is successful or not
+# 200 = success; 400 = client error; 500 == API error
+print(response.status_code)
+
+
+
+# FOR AIR VEHICLES (i.e., MAC, MEA) ******************************************************** #
+mac_data = {
+  "lastUpdateTime": "2022-01-01 00:00:00",
+  "altitude": 0.0,
+  "speed": 0.0,
+  "pitch": 0.0,
+  "roll": 0.0,
+  "yaw": 0.0,
+  "batteryLife": 0.0,
+  "sensorOk": false,
+  "latestCoordinates": {
+    "lat": 0.0,
+    "lng": 0.0
+  }
+}
+# Make sure you specify the `db_type` as `vehicles` in your query string
+response = requests.post("http://127.0.0.1:5000/api/vehicleData/MAC?db_type=vehicles", json=mac_data)
+
+# Retrieve the status code of response, mainly to check whether request is successful or not
+# 200 = success; 400 = client error; 500 == API error
+print(response.status_code)
 ```
+
+
+
+
+
+<h1 align='center'>For Frontend Client</h1>
+<p align='center'>ingnore this section for now</p>
 
 ## GeoFence
 * `GET /getGeofence/<vehicle_name>` - Return current GeoFence coordinates of the according vehicle
