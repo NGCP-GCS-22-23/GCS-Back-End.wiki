@@ -1,7 +1,8 @@
 <h1 align='center'>For Vehicles</h1>
 
 ## Vehicle Data
-* `POST /api/vehicleData/<vehicle>` - Send vehicle data to GCS to be updated
+* `GET /api/vehicleData/<vehicle>` - Retrieve crucial information for each vehicle (i.e., waypoints, manual mode status, current stage ID, etc.)
+* `POST /api/vehicleData/<vehicle>?db_type=vehicles` - Send vehicle data to GCS to be updated
 ```python
 ## EXAMPLE IN PYTHON
 
