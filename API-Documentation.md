@@ -3,7 +3,7 @@
 ## Vehicle Data
 * `POST /api/vehicleData/<vehicle>` - Send vehicle data to GCS to be updated
 ```python
-## EXAMPLE PYTHON EXAMPLE
+## EXAMPLE IN PYTHON
 
 # FOR GROUND VEHICLES (i.e., ERU) ********************************************************** #
 eru_data = {
@@ -44,7 +44,7 @@ mac_data = {
 response = requests.post("http://127.0.0.1:5000/api/vehicleData/MAC?db_type=vehicles", json=mac_data)
 
 # Retrieve the status code of response, mainly to check whether request is successful or not
-# 200 = success; 400 = client error; 500 == API error
+# 200 = success; 400 = client error; 500 = API server error
 print(response.status_code)
 ```
 
